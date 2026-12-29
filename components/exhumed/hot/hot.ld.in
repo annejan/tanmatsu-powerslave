@@ -1,0 +1,24 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * The functions of hot/functions.txt, linked to run from ps_hot_area, an
+ * array in PSRAM (port/ps_hot.c). fill_image.py puts their bytes in
+ * ps_hot_image, in flash, after the link; ps_hot.c copies them at the start.
+ * The section has to come before .flash.text: ESP-IDF links with
+ * --enable-non-contiguous-regions, and then the first output section that
+ * matches an input section gets it.
+ */
+SECTIONS
+{
+    .ps_hot ps_hot_area :
+    {
+        _ps_hot_start = ABSOLUTE(.);
+@PS_HOT_INPUT@
+        . = ALIGN(128);
+        _ps_hot_end = ABSOLUTE(.);
+    }
+}
+INSERT BEFORE .flash.text;
+ASSERT(_ps_hot_start == ps_hot_area, "The hot functions are not at ps_hot_area")
+ASSERT(_ps_hot_end - _ps_hot_start <= @PS_HOT_KB@ * 1024, "The hot functions do not fit: make PS_HOT_KB bigger")

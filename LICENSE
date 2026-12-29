@@ -1,0 +1,80 @@
+PowerSlave for Tanmatsu
+=======================
+
+PowerSlave for Tanmatsu is built from PCExhumed, which comes with NBlood
+(https://github.com/NBlood/NBlood): a port of PowerSlave, or Exhumed (Lobotomy
+Software, 1996), to the EDuke32 version of the Build engine. It needs the data
+of the original game. The parts have these licences. LICENSES/ has every licence
+text; REUSE.toml and the SPDX header of each source file say which file is
+under which.
+
+// "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
+// Ken Silverman's official web site: "http://www.advsys.net/ken"
+// See the included license file "BUILDLIC.TXT" for license info.
+
+BUILDLIC.TXT is LICENSES/LicenseRef-BUILD.txt. It lets everyone change and
+distribute the engine, free of charge and through the internet only.
+
+1. NBlood (components/exhumed/NBlood, a git submodule). The build changes
+   copies of some of its files: components/exhumed/patches.cmake. In it:
+   - the game (source/exhumed) is copyright (C) 2010-2019 EDuke32 developers
+     and contributors, (C) 2019 sirlemonhead and Nuke.YKT, under the GNU
+     General Public License, version 2;
+   - the engine (source/build) is copyright (c) 1993-1997 Ken Silverman,
+     Jonathon Fowler and the EDuke32 team, under the BUILD licence;
+   - kplib is copyright (c) 1998-2008 Ken Silverman, who asks for his name
+     in the credits;
+   - the sound library (source/audiolib) and the control library
+     (source/mact) are copyright (C) 1994-1996 Apogee Software, Ltd., the
+     JonoF and EDuke32 developers, and Nuke.YKT, under the GNU General
+     Public License, version 2, or version 2 or later;
+   - LZ4 and xxHash are copyright (C) Yann Collet, under the BSD 2-clause
+     licence; miniz is copyright (c) RAD Game Tools, Valve Software and Rich
+     Geldreich, under the MIT licence; loguru (its header) is by Emil
+     Ernerfeldt, in the public domain;
+   - the MD4 code is derived from the RSA Data Security, Inc. MD4
+     Message-Digest Algorithm, copyright (C) 1990-2, RSA Data Security, Inc.
+     RSA Data Security, Inc. makes no representations concerning either the
+     merchantability of this software or the suitability of this software for
+     any particular purpose. It is provided "as is" without express or
+     implied warranty of any kind.
+
+2. The port (main/, components/exhumed/port/ and the build files of
+   components/exhumed/) is copyright (c) 2026 Anne Jan Brouwer, under the GNU
+   General Public License, version 2 or later. port/ps_game.cpp uses the
+   game's own headers and is under version 2 only; so is port/ps_cd.cpp, which
+   comes from PCExhumed's cd.cpp and has its copyright.
+
+3. tanmatsu-port-kit (port-kit, a git submodule) is copyright (c) 2026 Anne
+   Jan Brouwer and the authors its files name, under the MIT and BSD
+   2-clause licences, with one file under the Unlicense or CC0 1.0.
+
+4. stb_vorbis (components/exhumed/stb, a git submodule), the decoder of the CD
+   tracks, is by Sean Barrett, in the public domain or under the MIT licence:
+   copyright (c) 2017 Sean Barrett.
+
+5. unscii-16 (main/unscii_16.h), the letters of the message screens, is by
+   Viznut (http://viznut.fi/unscii/), in the public domain.
+
+6. The build scaffold (Makefile, CMakeLists.txt) comes from
+   tanmatsu-template, copyright (c) 2024 Nicolai Electronics, under CC0 1.0.
+
+7. The app binary also has these libraries in it. They are not in this
+   repository: the build gets them from ESP-IDF and from the component
+   registry (dependencies.lock has the versions).
+   - ESP-IDF v6.0.2 and the Espressif components for USB and the display
+     panel: copyright (c) Espressif Systems (Shanghai) CO LTD, under the
+     Apache License, version 2.0. ESP-IDF has parts by others, under their
+     own licences: see "Copyrights and Licenses" in its documentation.
+   - badge-bsp: copyright (c) 2025 Nicolai Electronics and (c) 2024
+     Orange-Murker, under the MIT licence.
+   - es8156, mipi_dsi_abstraction and tanmatsu_coprocessor: copyright (c)
+     2025 Nicolai Electronics, under the MIT licence.
+   - hid-host: copyright (c) 2026 Anne Jan Brouwer, under the MIT licence.
+   - pax-gfx: copyright (c) 2021-2026 Julian Scheffers, under the MIT
+     licence.
+   - bmi270: copyright (c) 2025 Nicolai Electronics and (c) 2023 Bosch
+     Sensortec GmbH, under the BSD 3-Clause licence.
+
+No game data is in this repository or in the app. PowerSlave and its data are the
+property of their owners.
