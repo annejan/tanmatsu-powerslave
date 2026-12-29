@@ -1,0 +1,9 @@
+[submodule "components/exhumed/NBlood"]
+	path = components/exhumed/NBlood
+	url = https://github.com/NBlood/NBlood
+[submodule "components/exhumed/stb"]
+	path = components/exhumed/stb
+	url = https://github.com/nothings/stb
+[submodule "port-kit"]
+	path = port-kit
+	url = https://github.com/annejan/tanmatsu-port-kit
