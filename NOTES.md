@@ -44,9 +44,10 @@ On a PC, the same sources with a clock of their own (`tools/host/run.sh`): logos
 gamepad and by mouse, demo, all 20 levels, level end with the save, load, the king's speech, the credits, death and the
 return to the menu. The pictures were looked at.
 
-With AddressSanitizer on a PC, levels 1 to 20, the story, the menus with the mouse and a fight with all weapons: one read past
-the end of a table (upstream's `GetSpriteSoundPitch()`, sector 1024 at the start of the last level), fixed in
-`patches.cmake` with a missing test for "no channel left" next to it.
+With AddressSanitizer on a PC: levels 1 to 20, the story, the menus with the mouse, and six fights of two minutes with all
+weapons and monsters from the cheat console. Three holes of upstream, fixed in `patches.cmake`: the sound of a sprite that is
+not in the map (sector 1024), a sound when no channel is left, and monsters without a target that look at sprite -1. After
+the fixes: no report.
 
 On the badge, 2026-12-29:
 
@@ -65,3 +66,4 @@ On the badge, 2026-12-29:
 - Checksums after an upload need no tool on the PC side: an option in the test script that logs the CRC-32 of each file, 27 MB in 12 s. badgelink has no checksum for files on the card. Source: `ps_autorun.cpp`, `log_checksums()`. Badge: yes. Belongs: tanmatsu unattended.md.
 - A cheat console is a test tool: PowerSlave's "HOLLY" with `LEVEL n` walks through all levels in one session. Type one other letter first, because the game's matcher drops the letter on which a half match fails. Source: `exhumed.cpp`, "Handle cheat codes". Badge: no. Belongs: playtest.md, "Unattended runs".
 - A script that starts with the speaker at 0 looks like a broken speaker to someone who watches. Say so, or start at 60 in the daytime. Source: the owner, 2026-12-29. Badge: yes. Belongs: tanmatsu unattended.md.
+- The cheat console also makes the fights for AddressSanitizer: `CREATURE n` puts a monster at the start of the level. The levels alone gave one report, the fights another within a minute (sprite -1). An index of -1 that many places read is best mended at the array: one zeroed entry in front of it. Source: `patches.cmake`, `sprite_s`. Badge: no. Belongs: diagnostics.md, "Test on the host first"; symptoms/4-crash-in-play.md.

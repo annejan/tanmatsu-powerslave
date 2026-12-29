@@ -52,6 +52,12 @@ nb_patch(build/src/engine.cpp
     daupscaledydim = max(200, daupscaledydim)@SEMI@
     daupscalefactor = 1@SEMI@
     videoCheckMode(&daupscaledxdim, &daupscaledydim, dabpp, davidoption, 0)@SEMI@"
+# The monsters of PowerSlave look at sprite -1 when they have no target: at its
+# place, height and sector. Give it a place of its own, with zeros.
+"static spritetype sprite_s[MAXSPRITES]@SEMI@"
+"static spritetype sprite_s[1 + MAXSPRITES]@SEMI@"
+"    sprite = sprite_s@SEMI@"
+"    sprite = sprite_s + 1@SEMI@"
 # As for baselayer.cpp below.
 "        *dynarray[i].ptr = Xrealloc(*dynarray[i].ptr, dynarray[i].size)@SEMI@"
 "        *dynarray[i].ptr = ps_fast_realloc(*dynarray[i].ptr, dynarray[i].size)@SEMI@"
