@@ -1029,6 +1029,12 @@ int32_t handleevents(void)
     if (palette_changed && lockcount == 0 && now - last_present > 30000)
         present();
 
+#ifndef PS_RELEASE
+    // A picture for the test script from a screen that does not move.
+    if (lockcount == 0 && frame != nullptr && now - last_present > 300000)
+        ps_autorun_picture(frame, xres, yres, lut);
+#endif
+
     // A loop that only waits for the clock: let the other tasks of this core
     // run. Also ten times a second in play, for the idle task.
     // A demo draws without a read: that is no waiting.

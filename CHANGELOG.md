@@ -10,4 +10,5 @@ The first version.
 - The menus, the map and the questions work with the keys of the badge, with a
   USB gamepad or with a USB mouse.
 - A new game without a name gets one.
+- Black sides next to the story pictures.
 - Esc leaves the credits and the speech of the king.

@@ -1,0 +1,63 @@
+# tanmatsu-powerslave: working notes
+
+`SCOUT.md` has what was known before the first build.
+
+## 1. The owner's answers
+
+- 2026-12-29: port it from PCExhumed, starting at tanmatsu-blood. Data: their own copy of the DOS Classic Edition.
+- Every menu must work with the badge keys alone, with a gamepad alone and with a mouse. Leaving goes back to the launcher.
+- Message screens in unscii-16, doubled. They say what is missing and where to put it.
+- Local commits only, until the owner has played it. No repository, tag or release before that.
+- 2026-12-29, watching the scripted runs on the badge: "nice underwater scene . . bright cooours . . looks great !!" and "Sounds good too". Seen and heard, not played by hand. They turned the volume up with the badge's keys during a run that started silent, so those keys are proven by hand.
+
+## 2. Decisions
+
+| Subject | Decision | Why |
+|---|---|---|
+| Engine | NBlood af094bfa, `source/exhumed`, unchanged submodule | The newest commit of `master` on 2026-12-29. `source/exhumed` last changed in December 2024 |
+| Changes to upstream | Copies made at configure time, changed by `components/exhumed/patches.cmake` | As tanmatsu-blood. A text that moved stops the build |
+| Data check | The size of `STUFF.DAT` | Upstream reads all 27 MB for a checksum at the first start |
+| Menus with gamepad and mouse | `port/ps_layer.cpp` turns their buttons into keys, but only outside play (`psPlaying`) | The game's menus, maps and questions read raw keys. One place serves all of them |
+| `psPlaying` | Set at the top of the game's main loop, cleared before each menu | Not in the event handler: the renderer calls that too, from menus |
+| A new game without a name | Becomes "GAME n" | A gamepad has no letters, and upstream refuses an empty name |
+| After death | "Jump" goes on, as "Open" does | Space is the key of the original, and A the first button of a gamepad |
+| Escape | Ends the credits (five minutes) and the king's speech | Nothing else ended them |
+| Music | `port/ps_music.c` streams the Ogg files with stb_vorbis, three seconds ahead | Upstream reads a track whole, up to 10 MB |
+| Film | `port/ps_film.h` reads `BOOK.MOV` a part at a time | Upstream reads it whole, 10 MB |
+| Story pictures | The sides of the screen get the darkest colour of the picture's own palette | The number of the game's black is cyan or yellow there |
+| Video | 400x240, twice as large on the panel | The 8-bit frame of 96,000 bytes fits in internal RAM |
+| Tile cache | 10 MB | 13.6 MB of PSRAM stay free in a level |
+| GOG's release | Its game image is not read | The film and the music are in an image of the CD. README says so |
+
+## 3. The badge
+
+- Take it with `badge_claim` (tanmatsu MCP), `sd_folders` `/sd/powerslave` and `/sd/apps/com.annejan.powerslave`.
+- Install over badgelink only. Never flash over serial.
+- Debug builds: log `/sd/powerslave/powerslave-log.txt`, profile of the last minute `powerslave-profile.bin`. A test script is
+  `/sd/powerslave/autorun.txt` (the steps are explained in `components/exhumed/port/ps_autorun.cpp`). It is renamed when it
+  starts. Its option `crc` only logs the CRC-32 of the game's files, to compare them after an upload.
+- The release build has no log, no profile and no script.
+
+## 4. Builds and runs
+
+On a PC, the same sources with a clock of their own (`tools/host/run.sh`): logos, the whole film, title, menus by keys, by
+gamepad and by mouse, demo, all 20 levels, level end with the save, load, the king's speech, the credits, death and the
+return to the menu. The pictures were looked at.
+
+On the badge, 2026-12-29:
+
+1. 403774c, without game data: "Not found: STUFF.DAT", and back to the launcher.
+2. 403774c with the script steps `type` and `crc` (1,412,480 bytes, 22 pages of AppFS). The five files that were uploaded have the right checksums.
+3. The same build, 125 s by keys: logos, 50 s of the film (10 pictures a second, as it was made), title, new game with a name, map, level 1, the map in play, then the power button. First picture 6.4 s after the start. Level 1: 60 pictures a second, the engine's limit. No refresh of the panel was late. PSRAM 13.6 MB free, internal RAM 189 KB. Music: the buffer never below 2.6 s, 12 to 21% of core 1.
+4. The same build, 60 s with a gamepad alone: all menus, new game, level 1, volume, and "Quit game" at the end.
+5. The same build, 165 s of the demo: 24 to 44 pictures a second, mean 37.6. The game task waited for the clock in 48% of the samples: the demo makes at most one picture for each of its 30 steps a second, so this is not a measure of the speed.
+
+## Lessons for the skill
+
+- A game whose menus read raw keys gets gamepad and mouse in one place: turn the buttons into key presses while no game is in play, and hold the key until the next picture. Source: `components/exhumed/port/ps_layer.cpp`, `take_buttons()`. Badge: yes for the gamepad. Belongs: input.md.
+- "In play" must come from the game's main loop, not from its event handler: Build's renderer calls `faketimerhandler()` in menus as well. Source: `patches.cmake`, `psPlaying`. Badge: yes. Belongs: input.md.
+- A demo's frame rate can be the demo's own clock. PCExhumed plays its demo at one picture for each game step; the profile showed 48% of the time in `vPortYield` under `handleevents`. Look at the waits in the profile before you optimise. Source: `exhumed/src/exhumed.cpp`, the `bPlayback` branch of the main loop; run 5. Badge: yes. Belongs: symptoms/6-slow.md.
+- A PC build of the badge's sources with a virtual clock found all menu and story problems before the first install, in seconds a run: 20 levels, a 130 s film, the credits. FreeRTOS tasks become coroutines, `vTaskDelay()` moves the clock. The first badge run then had no crash. Source: `tools/host/host.cpp`. Badge: yes. Belongs: diagnostics.md, "Test on the host first".
+- Checksums after an upload need no tool on the PC side: an option in the test script that logs the CRC-32 of each file, 27 MB in 12 s. badgelink has no checksum for files on the card. Source: `ps_autorun.cpp`, `log_checksums()`. Badge: yes. Belongs: tanmatsu unattended.md.
+- A cheat console is a test tool: PowerSlave's "HOLLY" with `LEVEL n` walks through all levels in one session. Type one other letter first, because the game's matcher drops the letter on which a half match fails. Source: `exhumed.cpp`, "Handle cheat codes". Badge: no. Belongs: playtest.md, "Unattended runs".
+- A script that starts with the speaker at 0 looks like a broken speaker to someone who watches. Say so, or start at 60 in the daytime. Source: the owner, 2026-12-29. Badge: yes. Belongs: tanmatsu unattended.md.

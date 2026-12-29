@@ -7,7 +7,8 @@ to the EDuke32 version of the Build engine that comes with
 not changed: the port is a platform layer next to it and a short list of
 patches that the build applies to copies.
 
-@STATUS@
+All 20 levels, the film, the demo, the music and the saved games are there. The
+game runs at 400x240, scaled to the whole panel, at up to 60 pictures a second.
 
 This repository and the app do not include game data. Bring your own copy.
 

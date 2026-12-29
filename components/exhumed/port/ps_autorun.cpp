@@ -5,7 +5,8 @@
 // /sd/powerslave/autorun.txt holds:
 //
 //   line 1   options for the engine, such as "-1" (the first level, without
-//            the title), or "-" for none
+//            the title), or "-" for none; "crc" only logs the CRC-32 of
+//            the game's files, to compare them after an upload
 //   line 2   the seconds until the app leaves, counted from its start
 //   others   "<seconds> <what>", counted from the engine's first picture:
 //            a key's name     tap it (0.1 s)
@@ -16,6 +17,7 @@
 //            mouse-left, mouse-right, mouse-middle
 //                             the same with a button of a mouse
 //            mousex, mousey <steps>, wheel <steps>
+//            type <text>      a key for each character, "_" for a space
 //            power            the power button
 //            shot             write the engine's picture to shotNN.bmp
 //            volume <0-100>
@@ -26,6 +28,8 @@
 #ifndef PS_RELEASE
 
 #include <atomic>
+#include <ctype.h>
+#include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -51,9 +55,10 @@ struct step_t
 {
     float   at;
     uint8_t code;  // 0: not a key
-    int8_t  action;  // 0 tap, 1 down, 2 up, 3 shot, 4 volume, 5 stick, 6 power, 7 mouse
+    int8_t  action;  // 0 tap, 1 down, 2 up, 3 shot, 4 volume, 5 stick, 6 power, 7 mouse, 8 text
     int8_t  pad;     // the bit of a gamepad button (32 and up: of the mouse), or the axis; -1: a key
     int8_t  value;
+    char    text[16];
 };
 
 static struct
@@ -69,7 +74,7 @@ static struct
     {"q", 0x10},     {"5", 0x06},   {"pgup", 0xc9},  {"back", 0x0e},
 };
 
-#define MAX_STEPS 128
+#define MAX_STEPS 192
 #define MAX_ARGS  8
 
 static step_t              steps[MAX_STEPS];
@@ -111,13 +116,18 @@ static void parse_step(char* line)
     float at;
     if (step_count >= MAX_STEPS || sscanf(line, "%f %15s %15s", &at, what, how) < 2)
         return;
-    step_t step = {at, 0, 0, -1, 0};
+    step_t step = {at, 0, 0, -1, 0, ""};
     if (strcasecmp(what, "shot") == 0)
         step.action = 3;
     else if (strcasecmp(what, "volume") == 0)
     {
         step.action = 4;
         step.value  = (int8_t)atoi(how);
+    }
+    else if (strcasecmp(what, "type") == 0)
+    {
+        step.action = 8;
+        memcpy(step.text, how, sizeof(step.text));
     }
     else if (strcasecmp(what, "power") == 0)
         step.action = 6;
@@ -172,6 +182,20 @@ static void clock_task(void*)
         vTaskDelay(portMAX_DELAY);
 }
 
+static void type(char const* text)
+{
+    static char const    letters[] = "1234567890-=\1\1qwertyuiop[]\1\1asdfghjkl;'`\1\1zxcvbnm,./";
+    for (; *text != 0; text++)
+    {
+        char const*   at   = strchr(letters, tolower(*text));
+        uint8_t const code = *text == '_' ? 0x39 : at != nullptr ? (uint8_t)(at - letters + 2) : 0;
+        ps_input_inject(code, true);
+        vTaskDelay(pdMS_TO_TICKS(60));
+        ps_input_inject(code, false);
+        vTaskDelay(pdMS_TO_TICKS(60));
+    }
+}
+
 static void script_task(void*)
 {
     while (first_picture == 0)
@@ -199,6 +223,7 @@ static void script_task(void*)
                 ps_input_inject_pad(&pad);
                 break;
             case 6: ps_tanmatsu_leave(); break;
+            case 8: type(s.text); break;
             case 7: ps_input_inject_mouse(s.pad == 0 ? s.value : 0, s.pad == 1 ? s.value : 0, s.pad == 2 ? s.value : 0, 0); break;
         }
     }
@@ -214,6 +239,49 @@ static void script_task(void*)
     bsp_device_restart_to_launcher();
     for (;;)
         vTaskDelay(portMAX_DELAY);
+}
+
+static uint32_t crc32(uint32_t crc, uint8_t const* p, size_t n)
+{
+    static uint32_t table[256];
+    if (table[1] == 0)
+        for (uint32_t i = 0; i < 256; i++)
+        {
+            uint32_t v = i;
+            for (int bit = 0; bit < 8; bit++)
+                v = v >> 1 ^ (v & 1 ? 0xEDB88320u : 0);
+            table[i] = v;
+        }
+    for (crc = ~crc; n > 0; n--)
+        crc = crc >> 8 ^ table[(crc ^ *p++) & 0xff];
+    return ~crc;
+}
+
+static void log_checksums(char const* folder)
+{
+    static uint8_t block[16384];
+    DIR* const     dir = opendir(folder);
+    if (dir == nullptr)
+        return;
+    while (dirent const* entry = readdir(dir))
+    {
+        char path[320];
+        snprintf(path, sizeof(path), "%s/%s", folder, entry->d_name);
+        FILE* f = entry->d_type == DT_REG ? fopen(path, "rb") : nullptr;
+        if (f == nullptr)
+            continue;
+        uint32_t crc = 0, bytes = 0;
+        while (size_t const n = fread(block, 1, sizeof(block), f))
+        {
+            crc = crc32(crc, block, n);
+            bytes += n;
+            vTaskDelay(1);
+        }
+        bool const failed = ferror(f);
+        fclose(f);
+        ESP_LOGI(TAG, "AUTORUN crc32 %08x, %u bytes: %s%s", (unsigned)crc, (unsigned)bytes, entry->d_name, failed ? ", read error" : "");
+    }
+    closedir(dir);
 }
 
 extern "C" bool ps_autorun_read(void)
@@ -241,6 +309,13 @@ extern "C" bool ps_autorun_read(void)
     {
         if (strcmp(word, "-") != 0)
             arguments[count++] = word;
+    }
+    if (count > 0 && strcmp(arguments[0], "crc") == 0)
+    {
+        log_checksums(PS_GAME_DIR);
+        log_checksums(PS_GAME_DIR "/music");
+        ESP_LOGI(TAG, "AUTORUN done");
+        give_up("only checksums were asked for");
     }
     if (xTaskCreatePinnedToCore(clock_task, "ps-autoclock", 4096, nullptr, 8, nullptr, 1) != pdPASS)
         give_up("no memory for its clock");

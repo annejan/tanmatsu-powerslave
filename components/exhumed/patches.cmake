@@ -330,6 +330,27 @@ nb_patch(exhumed/src/menu.cpp
 "                if (nameList[nSlot][0] == 0) {
                     Bsprintf(nameList[nSlot], \"GAME %d\", nSlot + 1)@SEMI@
                 }"
+# The story pictures have palettes of their own: the sides of a wide screen
+# would keep the number of the game's black, which is cyan or yellow there.
+"    overwritesprite(0, 0, cinematile, 0, 2, kPalNormal)@SEMI@
+    videoNextPage()@SEMI@
+
+    CinemaFadeIn()@SEMI@"
+"    int psBlack = 0@SEMI@
+    for (int i = 0, least = 1000@SEMI@ i < 256@SEMI@ i++)
+    {
+        int const sum = cinemapal[i * 3] + cinemapal[i * 3 + 1] + cinemapal[i * 3 + 2]@SEMI@
+        if (sum < least)
+        {
+            least   = sum@SEMI@
+            psBlack = i@SEMI@
+        }
+    }
+    videoClearScreen(psBlack)@SEMI@
+    overwritesprite(0, 0, cinematile, 0, 2, kPalNormal)@SEMI@
+    videoNextPage()@SEMI@
+
+    CinemaFadeIn()@SEMI@"
 )
 
 # The film: from the card, a part at a time, instead of 10 MB of memory. GOG's
