@@ -64,7 +64,7 @@ On the badge, 2026-12-29:
 8. The same build, 84 s: the king's speech with his voice (track 3) at 60 pictures a second, then level 2 with a gamepad.
 9. The release build of 98f4087 (1,169,856 bytes, 18 pages), started once with no settings and no saves: it plays the film, 50 pictures in 5 s (`numframes` over JTAG). Sent back to the launcher over JTAG. Its keys and its way out were not tried.
 
-Not tried on the badge: level 20 and the credits, the story pictures looked at (the script only passed two of them), fights with many monsters, a real USB gamepad or mouse (the scripts put their events in behind the USB driver), a crash in the release build, GOG's release.
+Not tried on the badge: level 20 and the credits, the story pictures looked at (the script only passed two of them), fights with many monsters, a crash in the release build, GOG's release.
 
 The host's camera saw only black: the pictures are the game's own, from the card.
 
