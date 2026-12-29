@@ -9,6 +9,7 @@
 - Message screens in unscii-16, doubled. They say what is missing and where to put it.
 - Local commits only, until the owner has played it. No repository, tag or release before that.
 - 2026-12-29, watching the scripted runs on the badge: "nice underwater scene . . bright cooours . . looks great !!" and "Sounds good too". Seen and heard, not played by hand. They turned the volume up with the badge's keys during a run that started silent, so those keys are proven by hand.
+- 2026-12-29, watching the tour of the levels and the king's speech: "all looks and sounds great inclusis king tut or whomever he is ;-)". Again seen and heard in a scripted run, not played by hand.
 
 ## 2. Decisions
 
@@ -56,6 +57,14 @@ On the badge, 2026-12-29:
 3. The same build, 125 s by keys: logos, 50 s of the film (10 pictures a second, as it was made), title, new game with a name, map, level 1, the map in play, then the power button. First picture 6.4 s after the start. Level 1: 60 pictures a second, the engine's limit. No refresh of the panel was late. PSRAM 13.6 MB free, internal RAM 189 KB. Music: the buffer never below 2.6 s, 12 to 21% of core 1.
 4. The same build, 60 s with a gamepad alone: all menus, new game, level 1, volume, and "Quit game" at the end.
 5. The same build, 165 s of the demo: 24 to 44 pictures a second, mean 37.6. The game task waited for the clock in 48% of the samples: the demo makes at most one picture for each of its 30 steps a second, so this is not a measure of the speed.
+6. 98f4087 (debug, 1,332,688 bytes, 21 pages), with all 18 tracks: levels 1 to 11 in 146 s, then 11 to 19 in 114 s, through the cheat console, turning around at the start of each. 60 pictures a second in every level; the lower numbers in the log are the seconds with a level load, a fade or a picture for the script. No late refresh. The track changes with the level. PSRAM at least 13.5 MB free, internal RAM 189 KB.
+7. The same build, 73 s with a mouse: menus, new game over an old one, look, attack, level end, the game saved by itself, "Load game" gives level 2 back, then a new game with the keys.
+8. The same build, 84 s: the king's speech with his voice (track 3) at 60 pictures a second, then level 2 with a gamepad.
+9. The release build of 98f4087 (1,169,856 bytes, 18 pages), started once with no settings and no saves: it plays the film, 50 pictures in 5 s (`numframes` over JTAG). Sent back to the launcher over JTAG. Its keys and its way out were not tried.
+
+Not tried on the badge: level 20 and the credits, the story pictures looked at (the script only passed two of them), fights with many monsters, a real USB gamepad or mouse (the scripts put their events in behind the USB driver), a crash in the release build, GOG's release.
+
+The host's camera saw only black: the pictures are the game's own, from the card.
 
 ## Lessons for the skill
 
