@@ -44,6 +44,10 @@ On a PC, the same sources with a clock of their own (`tools/host/run.sh`): logos
 gamepad and by mouse, demo, all 20 levels, level end with the save, load, the king's speech, the credits, death and the
 return to the menu. The pictures were looked at.
 
+With AddressSanitizer on a PC, levels 1 to 20, the story, the menus with the mouse and a fight with all weapons: one read past
+the end of a table (upstream's `GetSpriteSoundPitch()`, sector 1024 at the start of the last level), fixed in
+`patches.cmake` with a missing test for "no channel left" next to it.
+
 On the badge, 2026-12-29:
 
 1. 403774c, without game data: "Not found: STUFF.DAT", and back to the launcher.

@@ -401,4 +401,15 @@ nb_patch(exhumed/src/movie.cpp
 nb_patch(exhumed/src/sound.cpp
 "    if (FX_Init(NumVoices, NumChannels, MixRate, initdata) != FX_Ok)"
 "    if (FX_Init(NumVoices, 2, MixRate, initdata) != FX_Ok)"
+# A sprite that is not in the map has sector 1024: one past the end of the
+# table. AddressSanitizer found it at the start of the last level.
+"void GetSpriteSoundPitch(short nSector, int *pVolume, int *pPitch)
+{
+    if (nSector < 0)"
+"void GetSpriteSoundPitch(short nSector, int *pVolume, int *pPitch)
+{
+    if (nSector < 0 || nSector >= kMaxSectors)"
+# No channel is left when all of them play something more important.
+"    if (FX_SoundValidAndActive(vdi->hFX))"
+"    if (vdi != NULL && FX_SoundValidAndActive(vdi->hFX))"
 )
