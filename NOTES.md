@@ -11,6 +11,7 @@
 - 2026-12-29, watching the scripted runs on the badge: "nice underwater scene . . bright cooours . . looks great !!" and "Sounds good too". Seen and heard, not played by hand. They turned the volume up with the badge's keys during a run that started silent, so those keys are proven by hand.
 - 2026-12-29, watching the tour of the levels and the king's speech: "all looks and sounds great inclusis king tut or whomever he is ;-)". Again seen and heard in a scripted run, not played by hand.
 - 2026-12-29, after playing the release build of 98f4087 by hand, with a USB gamepad: "that played well :-D". A real gamepad is proven with that.
+- 2026-12-29, the same build with a real USB mouse: "I feel that I am a PC gamer ..  mouse went way better :-D".
 
 ## 2. Decisions
 
