@@ -94,6 +94,10 @@ be taken back. The two release builds of 0.1.1, from the map:
 | Data and bss in internal RAM | 50,144 | 49,248 |
 | Internal RAM that the heap gets less, all together | | 1,280 bytes |
 
+With v6.1.1 (FatFs R0.16) `mkdir()` of the card's root gives EINVAL where v6.0.2 gave EEXIST, so code that makes a path part
+by part can fail at its first part. Nothing here does: `main.c` makes one folder, the engine's three calls make one folder each,
+two of them never run with the port's options, and the one in `loguru.cpp` that goes part by part is not compiled (from the source).
+
 The other part, about 10 KB in other ports, is taken while the app runs. 0.1.0 had 189 KB free on the badge, so about 178 are
 expected (an estimate).
 
