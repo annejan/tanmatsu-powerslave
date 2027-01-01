@@ -1,47 +1,47 @@
 -quick
-115
+119
 3 shot
-4 enter
-6 down
-6.5 down
-7 down
-7.5 down
-8.5 shot
-9 enter
-11 enter
-14 shot
-17 enter
-24 shot
-25 up down
-27 up up
-28 fire
-29 fire
-30 right down
-30.6 right up
-32 shot
-33 type x
-34 type holly
-36 type exit
-38 enter
-46 shot
-50 enter
-58 shot
-60 up down
-61 up up
-62 esc
-64 shot
-65 down
-66 enter
-68 down
-68.5 down
+8 enter
+10 down
+10.5 down
+11 down
+11.5 down
+12.5 shot
+13 enter
+15 enter
+18 shot
+21 enter
+28 shot
+29 up down
+31 up up
+32 fire
+33 fire
+34 right down
+34.6 right up
+36 shot
+37 type x
+38 type holly
+40 type exit
+42 enter
+50 shot
+54 enter
+62 shot
+64 up down
+65 up up
+66 esc
+68 shot
 69 down
-69.5 down
-70.5 shot
-71 enter
-78 shot
-82 enter
-90 shot
-92 space
-94 left down
-95 left up
-97 shot
+70 enter
+72 down
+72.5 down
+73 down
+73.5 down
+74.5 shot
+75 enter
+82 shot
+86 enter
+94 shot
+96 space
+98 left down
+99 left up
+101 shot

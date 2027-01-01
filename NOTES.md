@@ -101,6 +101,11 @@ two of them never run with the port's options, and the one in `loguru.cpp` that 
 The other part, about 10 KB in other ports, is taken while the app runs. 0.1.0 had 189 KB free on the badge, so about 178 are
 expected (an estimate).
 
+On the badge, 2027-01-01, by script, debug build of e05197f, twice: 60 pictures a second in levels 1 and 2, the music never empty, least
+free internal RAM 172,859 bytes, no `crash.txt`. In the first run the load missed: the first picture that was written to the card took 3 s,
+with the game standing still, and a key of the script was lost in it. With all later steps 4 s later it loaded the game of level 1's
+end and was back in level 2. The release build showed 9 pictures a second after 45 s: that is the film, made at 10.
+
 ## Lessons for the skill
 
 - A game whose menus read raw keys gets gamepad and mouse in one place: turn the buttons into key presses while no game is in play, and hold the key until the next picture. Source: `components/exhumed/port/ps_layer.cpp`, `take_buttons()`. Badge: yes for the gamepad. Belongs: input.md.
