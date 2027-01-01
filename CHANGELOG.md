@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2
+
+- With a Google Stadia controller each trigger ran and fired at once. Now the
+  left one runs and the right one fires. Other controllers work as before.
+- Built with tanmatsu-port-kit 0.4.3, which has the repair. In the game itself
+  nothing changed: its files, settings and saved games stay as they are.
+
 ## 0.1.1
 
 - The game starts at the volume that is set in the launcher, for the speaker or
