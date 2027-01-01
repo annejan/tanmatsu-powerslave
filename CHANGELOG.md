@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.1
+
+- The game starts at the volume that is set in the launcher, for the speaker or
+  for headphones. 0.1.0 always started at 100, the loudest. The volume keys
+  change it until you leave the game, as before: it is not saved.
+- When the game stands still for 60 seconds, the badge goes back to the
+  launcher. In the released 0.1.0 this was switched off by a setting.
+- After a crash or a standstill there is a report in `/powerslave/crash.txt`.
+- A USB gamepad that numbers its twelve buttons in Sony's order, such as a
+  Logitech F310 in its D mode, has the right names for its buttons.
+- Saved games and settings of 0.1.0 are read as they are.
+- Built with tanmatsu-port-kit 0.4.2.
+
 ## 0.1.0
 
 The first version.

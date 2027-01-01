@@ -41,10 +41,16 @@ jobs:
           # The release build: no log on the card, no console.
           make build DEVICE=${{ matrix.device }} RELEASE=1 IDF_PATH="$IDF_PATH" IDF_SOURCE="$IDF_PATH/export.sh"
           cp build/${{ matrix.device }}-release/application.bin powerslave-${{ matrix.device }}.bin
+          cp build/${{ matrix.device }}-release/application.elf powerslave-${{ matrix.device }}.elf
       - uses: actions/upload-artifact@v7
         with:
           name: powerslave-${{ matrix.device }}
           path: powerslave-${{ matrix.device }}.bin
+      # Only this file can read the addresses in a crash.txt of this binary.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: elf-${{ matrix.device }}
+          path: powerslave-${{ matrix.device }}.elf
 
   # A tag like v0.1.0 makes a GitHub release with the binary attached.
   release:
@@ -64,4 +70,4 @@ jobs:
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --generate-notes
-          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber powerslave-*.bin
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber powerslave-*.bin powerslave-*.elf

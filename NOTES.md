@@ -68,6 +68,20 @@ Not tried on the badge: level 20 and the credits, the story pictures looked at (
 
 The host's camera saw only black: the pictures are the game's own, from the card.
 
+## 5. 0.1.1: port kit 0.4.2
+
+- The volume at the start is the launcher's (`main/main.c`, before the card is mounted). It was 100, the kit's own start value. The game
+  saves no volume, so there is no old one to take for "none". The volume keys work in steps of 5, from there.
+- `CONFIG_FREERTOS_USE_TRACE_FACILITY` is on in `sdkconfigs/release`. `make build` runs `tools/check-stall-detector.py` on the ELF.
+  The signs of life are those of the debug builds of 0.1.0, where the detector was on: each picture, each look at the
+  events, each read from the card. The screens that wait for a key come before the detector starts, or after it stops.
+- `tpk_crashlog_report_file()` takes the place of the two calls for the log: the release build leaves `crash.txt`.
+  The workflow keeps the release's ELF, because nothing else can read the addresses in that file.
+- Short presses needed no change: the input task looks at the gamepad every 10 ms and keeps each press until the game
+  has read it, and a click of the mouse comes from `badge_hid_take_state()`.
+- `tools/update-run.txt` is a run of two minutes for the badge: a new game in the last place, level 1, its end by the
+  cheat console, which saves, level 2, and that game loaded again.
+
 ## Lessons for the skill
 
 - A game whose menus read raw keys gets gamepad and mouse in one place: turn the buttons into key presses while no game is in play, and hold the key until the next picture. Source: `components/exhumed/port/ps_layer.cpp`, `take_buttons()`. Badge: yes for the gamepad. Belongs: input.md.

@@ -1,0 +1,47 @@
+-quick
+115
+3 shot
+4 enter
+6 down
+6.5 down
+7 down
+7.5 down
+8.5 shot
+9 enter
+11 enter
+14 shot
+17 enter
+24 shot
+25 up down
+27 up up
+28 fire
+29 fire
+30 right down
+30.6 right up
+32 shot
+33 type x
+34 type holly
+36 type exit
+38 enter
+46 shot
+50 enter
+58 shot
+60 up down
+61 up up
+62 esc
+64 shot
+65 down
+66 enter
+68 down
+68.5 down
+69 down
+69.5 down
+70.5 shot
+71 enter
+78 shot
+82 enter
+90 shot
+92 space
+94 left down
+95 left up
+97 shot

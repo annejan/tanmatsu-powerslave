@@ -27,6 +27,7 @@
 #include "ps_tanmatsu.h"
 #include "nvs_flash.h"
 #include "pax_gfx.h"
+#include "tpk_audio.h"
 #include "tpk_crashlog.h"
 #include "tpk_sdlog.h"
 #include "unscii_16.h"
@@ -191,6 +192,10 @@ void app_main(void) {
         return;
     }
 
+    // The volume that the player set in the launcher. The keys change it for
+    // as long as the game runs.
+    tpk_audio_set_volume(tpk_audio_launcher_volume());
+
     if (mount_sd_card() != ESP_OK) {
         if (crashed) {
             bsp_device_restart_to_launcher();
@@ -214,9 +219,9 @@ void app_main(void) {
     esp_app_get_elf_sha256(elf, sizeof(elf));
     ESP_LOGI(TAG, "PowerSlave for Tanmatsu %s, ELF %s", app->version, elf);
 
-    // A crash early in start-up must not take its own report with it.
-    tpk_crashlog_report();
-    tpk_crashlog_report_stall();
+    // A crash early in start-up must not take its own report with it. The
+    // release build has no log: there the file is all that is left.
+    tpk_crashlog_report_file(PS_GAME_DIR "/crash.txt");
     tpk_sdlog_flush();
     if (crashed) {
         // This run only reports the crash of the previous one.

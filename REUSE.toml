@@ -23,6 +23,7 @@ path = [
     "CHANGELOG.md",
     "SCOUT.md",
     "docs/**",
+    "tools/update-run.txt",
     "REUSE.toml",
     ".gitmodules",
     ".gitignore",

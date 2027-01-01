@@ -35,7 +35,11 @@ tools/copy-data.sh <the DOS files> <the card>/powerslave
 ```
 
 Settings and saved games go to the same folder. The game saves by itself, after
-each level, in one of the five places that you choose at "New game".
+each level, in one of the five places that you choose at "New game". After a
+crash, or when the game stood still for 60 seconds, `/powerslave/crash.txt` has
+a report.
+
+The game starts at the volume that is set in the launcher.
 
 GOG's release keeps the film and the music inside an image of the CD. This port
 does not read that image.
