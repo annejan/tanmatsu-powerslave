@@ -101,7 +101,7 @@ name. Enter without a name gives it one.
 
 ## Build
 
-You need ESP-IDF v6.0.2. Put its path in the file `.IDF_PATH`.
+You need ESP-IDF v6.1.1. Put its path in the file `.IDF_PATH`.
 
 ```
 git submodule update --init

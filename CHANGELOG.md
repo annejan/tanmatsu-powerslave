@@ -11,7 +11,7 @@
 - A USB gamepad that numbers its twelve buttons in Sony's order, such as a
   Logitech F310 in its D mode, has the right names for its buttons.
 - Saved games and settings of 0.1.0 are read as they are.
-- Built with tanmatsu-port-kit 0.4.2.
+- Built with tanmatsu-port-kit 0.4.2 and ESP-IDF v6.1.1 (was v6.0.2).
 
 ## 0.1.0
 

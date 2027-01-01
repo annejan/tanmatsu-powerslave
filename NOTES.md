@@ -82,6 +82,21 @@ The host's camera saw only black: the pictures are the game's own, from the card
 - `tools/update-run.txt` is a run of two minutes for the badge: a new game in the last place, level 1, its end by the
   cheat console, which saves, level 2, and that game loaded again.
 
+## 6. 0.1.1: ESP-IDF v6.1.1
+
+The port has no copies of ESP-IDF's drivers, so only the version changed: no line of code. The commit stands alone and can
+be taken back. The two release builds of 0.1.1, from the map:
+
+| | v6.0.2 | v6.1.1 |
+|---|---|---|
+| `application.bin` | 1,174,480 bytes, 18 pages | 1,188,720 bytes, 19 pages |
+| Code in internal RAM | 61,226 | 63,428 |
+| Data and bss in internal RAM | 50,144 | 49,248 |
+| Internal RAM that the heap gets less, all together | | 1,280 bytes |
+
+The other part, about 10 KB in other ports, is taken while the app runs. 0.1.0 had 189 KB free on the badge, so about 178 are
+expected (an estimate).
+
 ## Lessons for the skill
 
 - A game whose menus read raw keys gets gamepad and mouse in one place: turn the buttons into key presses while no game is in play, and hold the key until the next picture. Source: `components/exhumed/port/ps_layer.cpp`, `take_buttons()`. Badge: yes for the gamepad. Belongs: input.md.
